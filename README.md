@@ -55,3 +55,26 @@ flowchart TD
     n50 -->|R| n60(("60<br/>BF -1"))
     n60 -->|R| n70(("70<br/>BF 0"))
 ```
+
+## C implementation
+
+The code is in [`avl.c`](avl.c). It does three things:
+
+1. Builds the AVL tree for 40, 30, 50, 20, 60, 35, 45, 46, 41, 70 (Q1a).
+2. Inserts 44 and fixes the imbalance (Q1b, Q1c).
+3. Lets you insert your own keys. After every insert it checks for an imbalance and corrects it with rotations (Q2).
+
+Whenever an insert makes a node unbalanced, the program prints the case (LL, RR, LR or RL) and the rotation that fixed it. For example, inserting 44 prints:
+
+```
+Imbalance at node 40 (BF = -2): RL case, right rotate at 50, then left rotate at 40
+```
+
+### How to compile and run
+
+```
+gcc avl.c -o avl
+./avl
+```
+
+On Windows PowerShell, run `.\avl` instead of `./avl`.
